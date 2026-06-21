@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# [Nome do Projeto]
 
-## Getting Started
+## Tech Stack
 
-First, run the development server:
+| Camada | Tecnologia |
+|--------|-----------|
+| Framework | Next.js 16.2 (App Router) |
+| UI | React 19 + TailwindCSS 4 + shadcn/ui |
+| Linguagem | TypeScript 5 |
+| Validação | React Hook Form + Zod |
+| Linting | ESLint 9 |
+
+## Pré-requisitos
+
+- Node.js 20+
+- npm 10+
+
+## Instalação
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local   # configure as variáveis de ambiente
+npm install
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Estrutura de pastas
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+└── app/                     # App Router — rotas agrupadas por (grupo)/
+    ├── layout.tsx            # layout raiz
+    ├── page.tsx              # página inicial
+    └── globals.css           # estilos globais + Tailwind
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+components/
+├── ui/                      # primitivos reutilizáveis (shadcn)
+└── ...                      # componentes de feature
 
-## Learn More
+actions/                     # Server Actions — mutations e acesso ao DB
+lib/                         # helpers, clients (supabase, stripe), configs
+types/                       # tipos globais e schemas Zod compartilhados
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Comandos
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run dev          # servidor de desenvolvimento
+npm run build        # build de produção
+npm run start        # serve o build de produção
+npm run lint         # ESLint
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Convenções
 
-## Deploy on Vercel
+- **Server Components por padrão** — adicionar `'use client'` apenas para hooks, eventos ou browser APIs
+- **Mutations via Server Actions** em `actions/` — nunca chamar o banco direto em Client Components
+- **Tailwind only** — sem CSS inline ou styled-components
+- **Sem `any` explícito** — usar `unknown` + type guard
+- **Nomes de arquivo:** kebab-case · **Componentes:** PascalCase
+- **Variáveis de ambiente:** `NEXT_PUBLIC_*` apenas para valores seguros no client; segredos somente em Server Actions ou Route Handlers
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Variáveis de ambiente
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Copie `.env.example` para `.env.local` e preencha:
+
+```bash
+# Exemplo
+NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
+
+## Deploy
+
+O deploy recomendado é via [Vercel](https://vercel.com). Conecte o repositório e as variáveis de ambiente são configuradas no painel do projeto.
